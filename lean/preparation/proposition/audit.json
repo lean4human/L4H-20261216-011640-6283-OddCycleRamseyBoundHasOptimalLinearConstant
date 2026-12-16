@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first allowed value k equal to one gives the three-cycle on Fin 3. The excluded value zero would give length one.",
+      "clause": "k",
+      "conclusion": "Every odd length ell at least three has exactly one preimage k equal to (ell minus one) divided by two, preserving the coefficient per length.",
+      "definitions": "For admissible k the graph cycleGraph on Fin (2k+1) has adjacency between cyclically consecutive residues, including wraparound.",
+      "dependencies": "The conversion uses parity and division by two on nonnegative integers. Mathlib cycleGraph uses exactly the cardinality supplied by Fin.",
+      "hypotheses": "The guard k at least one forces odd length at least three, so the low-order degenerate branches of the cycle definition never occur.",
+      "nonvacuity": "There are admissible parameters at every odd length from three onward, and for each such parameter the graph consisting of a single edge is eligible.",
+      "quantifiers": "The outer universal binder ranges over natural k. The restriction k at least one makes this equivalent to the stated integer quantifier.",
+      "scope_and_credit": "Question 2 in Cambie and Freschi states odd length directly, and Chung uses the two-times-index-plus-one parameterization in Problem 34.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For zero edges a vertex of positive degree would supply an edge, so the vertex type must be empty. The universal positivity condition then holds vacuously.",
+      "clause": "h",
+      "conclusion": "Every finite simple graph has a relabeling on Fin of its vertex count. Relabeling preserves degree, edge cardinality, and containment in each blue host.",
+      "definitions": "The edge set consists of unordered vertex pairs. Its finite cardinality is m, and degree counts adjacent vertices with no loop counted.",
+      "dependencies": "Fintype supplies finite vertex data, SimpleGraph supplies symmetry and irreflexivity, and finite edge-set cardinality agrees with counting edges of the graph.",
+      "hypotheses": "Strictly positive degree at each vertex is exactly absence of isolated vertices. Decidable adjacency can be supplied for every finite simple graph classically.",
+      "nonvacuity": "The top graph on Fin 2 has two degree-one vertices and one unordered edge. Taking disjoint unions of single edges also realizes every positive m.",
+      "quantifiers": "At each fixed constant and cycle index the statement ranges over every edge count, every finite vertex type, and every simple graph on that type.",
+      "scope_and_credit": "Question 2 quantifies over graphs without isolated vertices, and Theorem 3 treats the same class at positive edge counts, including disconnected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For Fin 0 there is one colouring and no red cycle of length at least three. The disjunction holds there precisely when H has no vertices.",
+      "clause": "ramsey",
+      "conclusion": "A successful host contains a red cycle or a blue copy of H, with the patterns in the same colours as in the prose definition.",
+      "definitions": "The red simple graph and its complement partition the unordered pairs of distinct vertices of Fin n, yielding exactly the red-blue edge colourings.",
+      "dependencies": "Natural sInf is the minimum of a nonempty set of natural orders. Unfolding graphRamsey in the fixed upstream definition produces this same host predicate.",
+      "hypotheses": "Both patterns are finite. The finite Ramsey property supplies an admissible host order for nonempty patterns, and a zero-vertex blue pattern has host order zero.",
+      "nonvacuity": "For a blue single edge the all-red graph on fewer than the cycle length has neither copy. At that length any blue edge or an all-red graph supplies a copy.",
+      "quantifiers": "For each host order n the universal quantifier ranges over all red adjacency choices on Fin n. The infimum then takes the least successful host order.",
+      "scope_and_credit": "Cambie and Freschi define vertex Ramsey numbers in the introduction. The ordinary r in Chung’s question uses complete-graph order, while the preceding hatted symbol counts host edges in size Ramsey theory.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extra colour edges between image vertices do not obstruct a copy. A complete red graph on five vertices contains a red five-cycle with chords present in the host.",
+      "clause": "copies",
+      "conclusion": "An injective homomorphism yields an ordinary subgraph by retaining the images of pattern edges. An ordinary subgraph copy provides the same injection in reverse.",
+      "definitions": "Mathlib IsContained expresses a nonempty Copy type. A Copy provides an injective homomorphism, which preserves the required edges of the pattern.",
+      "dependencies": "The Mathlib Copy structure contains edge preservation and injectivity. Blue adjacency comes from the complement of the red graph on the same vertex type.",
+      "hypotheses": "The underlying host and patterns are simple graphs. Required edges are between distinct vertices and remain between distinct vertices under the injection.",
+      "nonvacuity": "The identity map embeds the cycle in the all-red complete graph on the same vertices, so the red branch in the single-edge calculation can occur.",
+      "quantifiers": "Each disjunct asks for the existence of a colour-preserving injection from its own pattern into that colour graph on the shared host vertices.",
+      "scope_and_credit": "The written upper bound and Palomar use ordinary copies. In particular the introduction’s single-edge equality depends on finding the cycle in an all-red clique.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex edgeless graph violates positive degree. Hence zero edges introduce only the zero-vertex graph into the admissible class.",
+      "clause": "empty",
+      "conclusion": "The successful host-order set contains zero, so its natural infimum is zero. Casting to a real gives zero on the left and multiplication by zero on the right.",
+      "definitions": "The empty pattern has zero vertices. For any red graph on Fin 0 its blue complement contains the unique injective homomorphism from that empty pattern.",
+      "dependencies": "The proof uses the degree and edge-set relation, the empty injection, the least element of the naturals, and preservation of zero by the real cast.",
+      "hypotheses": "Finite edge-set cardinality zero forces the edge set to be empty. Any vertex of positive degree would have a neighbour and yield an unordered edge.",
+      "nonvacuity": "The graph on Fin 0 satisfies the conditions, and its resulting inequality holds for each real constant. The one-edge instance still constrains the optimum.",
+      "quantifiers": "The universal natural edge count includes zero. The positive-degree hypothesis quantifies over the vertices that actually exist, including an empty domain.",
+      "scope_and_credit": "The written proof starts its induction at one edge and defines Ramsey numbers through positive host order. The registered Palomar proof explicitly uses order zero for the empty pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph imposes zero at most zero for every coefficient. The first cycle index gives coefficient three by the same upper-bound and single-edge argument.",
+      "clause": "minimum",
+      "conclusion": "At m equal to one, the blue pattern consisting of a single edge has Ramsey number ell. Its constraint is ell at most c, and the upper bound gives feasibility at ell.",
+      "definitions": "IsLeast is membership in the set of positive reals satisfying the uniform inequality together with a lower bound on every member of that same set.",
+      "dependencies": "The Palomar proof constructs membership at ell and a lower bound ell for the identical feasible set before deriving its real infimum equality. Those two premises directly imply IsLeast.",
+      "hypotheses": "Write ell for the odd cycle length. Theorem 3 gives the bound (ell minus one) times m plus one for m at least one, which is at most ell times m.",
+      "nonvacuity": "The all-red host of order ell minus one has no cycle of length ell and no blue edge. At order ell any colouring has a blue edge or an all-red cycle.",
+      "quantifiers": "The constant is chosen once for each k outside the graph and edge-count quantifiers. Leastness then compares it with every other feasible positive real.",
+      "scope_and_credit": "Cambie and Freschi establish feasibility and give the sharp example. Mira Leung verifies the corresponding uniform optimal-constant statement for all admissible odd cycle lengths.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7433f0d75aa38d228ea219b6dc7bebd1014b1b3a276fdd3e3ad28e002c7e1a00",
+  "repository": "lean4human/L4H-20261216-011640-6283-OddCycleRamseyBoundHasOptimalLinearConstant",
+  "reviewer_operation": "site-review-TUgUEl2dY2ZHrOt-6w_v_R2_xbEZm1AoPBP7y5P6OkY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 2 and reference [8] of the fixed Cambie–Freschi preprint tie the full numerical question to the 1993 work. Chung Problem 34 independently gives the normalized form. The same preprint supplies the upper bound in Theorem 3 and the matching single-edge example on page 1. Its proof begins on page 4. The bilingual prose adds the order-zero convention and turns the question into a proof of its known answer. The Palomar version 1 challenge and registered solution use the same quantified feasible set and the solution proves membership and leastness before taking the real infimum. The exact journal page and verbatim 1993 wording remain unverified.",
+  "source_digest": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416",
+  "target_id": "proposition"
+}
