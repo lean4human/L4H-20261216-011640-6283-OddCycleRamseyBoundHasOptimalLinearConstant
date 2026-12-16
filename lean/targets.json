@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-011640-6283-OddCycleRamseyBoundHasOptimalLinearConstant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920",
+      "source": {
+        "revision": "f713454e923f6c040504f2f219e416f84f3a2bad",
+        "path": "README.md",
+        "sha256": "f1637c56e049f72476f2b3247771718d1c2629498af6cc6f8542a94112f82a40",
+        "authors": [
+          "Paul Erdős",
+          "Ralph J. Faudree",
+          "Cecil C. Rousseau",
+          "Richard H. Schelp"
+        ],
+        "locator": "The question is reproduced in Cambie and Freschi, arXiv:2606.11174v1, p. 1, Question 2, with this work identified as reference [8]. See also Fan Chung’s graph theory collection, Problem 34.",
+        "prior_credit": "Stijn Cambie and Andrea Freschi established the uniform bound in Theorem 3 and gave the single-edge example for sharpness in the introduction of arXiv:2606.11174v1. Mira Leung formalized the full optimal-constant theorem in Lean 4, recorded by Palomar as PALOMAR-2026-12-08-000002, version 1."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each integer $k \\ge 1$, let $C_{2k+1}$ be the cycle of length $2k+1$. Prove that $2k+1$ is the smallest positive real constant $c$ such that\n$$R(C_{2k+1},H) \\le c\\,m$$\nfor every finite simple graph $H$ with $m$ edges and no isolated vertices.",
+          "title": "Erdős Problem 569 on the optimal linear Ramsey bound for odd cycles",
+          "value": "Fixes the exact coefficient for every odd cycle length by specifying both the bound for all graphs without isolated vertices and the minimality of that coefficient."
+        },
+        "zh": {
+          "statement": "对每个整数 $k \\ge 1$，记 $C_{2k+1}$ 为长度为 $2k+1$ 的圈。证明在所有满足下列条件的正实常数 $c$ 中，最小值是 $2k+1$。对每个有 $m$ 条边且没有孤立顶点的有限简单图 $H$，都有\n$$R(C_{2k+1},H) \\le c\\,m.$$",
+          "title": "奇圈拉姆齐数的最佳线性上界（Erdős 第 569 题）",
+          "value": "对每个奇圈长度固定精确常数，同时判定无孤立顶点的图是否一律满足此上界，以及该常数能否再缩小。"
+        }
+      }
+    }
+  }
 }
