@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k \\ge 1$, let $C_{2k+1}$ be the cycle of length $2k+1$.",
+      "id": "k",
+      "lean_fragment": "∀ (k : ℕ), 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite simple graph $H$ with $m$ edges and no isolated vertices.",
+      "id": "h",
+      "lean_fragment": "∀ (m : ℕ) (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],\n          (∀ v, 0 < H.degree v) →\n          H.edgeSet.ncard = m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For graphs $G$ and $H$, the Ramsey number $R(G,H)$ is the least nonnegative integer $N$ such that every red-blue edge colouring of the complete graph on $N$ vertices contains a red copy of $G$ or a blue copy of $H$.",
+      "id": "ramsey",
+      "lean_fragment": "sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n            (SimpleGraph.cycleGraph (2 * k + 1)).IsContained G ∨ H.IsContained Gᶜ}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Copies are taken as subgraphs. The host may have additional edges of the same colour between vertices of a copy.",
+      "id": "copies",
+      "lean_fragment": "(SimpleGraph.cycleGraph (2 * k + 1)).IsContained G ∨ H.IsContained Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The convention $R(G,\\varnothing)=0$ makes the case $m=0$ automatic because a graph with no edges and no isolated vertices has zero vertices.",
+      "id": "empty",
+      "lean_fragment": "∀ (m : ℕ) (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],\n          (∀ v, 0 < H.degree v) →\n          H.edgeSet.ncard = m →\n          ((sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n            (SimpleGraph.cycleGraph (2 * k + 1)).IsContained G ∨ H.IsContained Gᶜ} : ℕ) : ℝ)\n            ≤ c * (m : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $2k+1$ is the smallest positive real constant $c$ such that\n$$R(C_{2k+1},H) \\le c\\,m$$\nfor every finite simple graph $H$ with $m$ edges and no isolated vertices.",
+      "id": "minimum",
+      "lean_fragment": "IsLeast\n      {c : ℝ | 0 < c ∧\n        ∀ (m : ℕ) (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],\n          (∀ v, 0 < H.degree v) →\n          H.edgeSet.ncard = m →\n          ((sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n            (SimpleGraph.cycleGraph (2 * k + 1)).IsContained G ∨ H.IsContained Gᶜ} : ℕ) : ℝ)\n            ≤ c * (m : ℝ)}\n      (2 * (k : ℝ) + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b0c7fc52d6d40cbed8648aac8513e46386a792a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement expresses the best coefficient as an attained least element for every odd cycle length starting at three. It uses ordinary graph copies and includes the zero-vertex graph through the order-zero Ramsey convention.",
+      "credit": "Paul Erdős, Ralph J. Faudree, Cecil C. Rousseau and Richard H. Schelp posed the question in their 1993 paper, as recorded by Stijn Cambie and Andrea Freschi. Cambie and Freschi proved the uniform bound and identified the single-edge example giving equality. Mira Leung provided the Lean proof registered by Palomar as PALOMAR-2026-12-08-000002, version 1.",
+      "motivation": "Fix an odd cycle as the red pattern and allow any finite blue pattern without isolated vertices. The question asks for the best coefficient in a bound proportional to the number of blue-pattern edges.",
+      "statement": "For each integer $k \\ge 1$, let $C_{2k+1}$ be the cycle of length $2k+1$. Prove that $2k+1$ is the smallest positive real constant $c$ such that\n$$R(C_{2k+1},H) \\le c\\,m$$\nfor every finite simple graph $H$ with $m$ edges and no isolated vertices.",
+      "title": "Erdős Problem 569 on the optimal linear Ramsey bound for odd cycles"
+    },
+    "zh": {
+      "contribution": "Lean 目标将每个长度至少为三的奇圈的最佳系数写成可达到的最小值。副本按普通子图理解，零顶点空图按拉姆齐数为零的约定纳入量化范围。",
+      "credit": "Paul Erdős、Ralph J. Faudree、Cecil C. Rousseau 和 Richard H. Schelp 于 1993 年提出此问。Stijn Cambie 和 Andrea Freschi 证明了统一上界，并指出单边图达到该上界。Mira Leung 给出 Lean 证明，Palomar 将其登记为 PALOMAR-2026-12-08-000002 第 1 版。",
+      "motivation": "固定红色奇圈后，蓝色图可以是任意没有孤立顶点的有限简单图。题目要求找出按蓝色图边数给出统一线性上界时的最佳系数。",
+      "statement": "对每个整数 $k \\ge 1$，记 $C_{2k+1}$ 为长度为 $2k+1$ 的圈。证明在所有满足下列条件的正实常数 $c$ 中，最小值是 $2k+1$。对每个有 $m$ 条边且没有孤立顶点的有限简单图 $H$，都有\n$$R(C_{2k+1},H) \\le c\\,m.$$",
+      "title": "奇圈拉姆齐数的最佳线性上界（Erdős 第 569 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-011640-6283-OddCycleRamseyBoundHasOptimalLinearConstant",
+  "review_scope": {
+    "boundary_cases": "The triangle occurs at the first index. Zero edges and positive degree force an empty type and make host order zero successful. At one edge the bound is attained.",
+    "correspondence": {
+      "conclusion": "For every permitted index, twice the index plus one is positive, satisfies the uniform bound, and is at most every other satisfying positive real coefficient.",
+      "correspondence": "The frozen English and Chinese texts pose a proof task answering the located minimum question. Their inequality is the same as the Lean inequality after relabeling vertices and unfolding graphRamsey. IsLeast retains attainment as well as the numeric infimum. The registered proof explicitly shows membership and the lower bound for the same feasible set before computing its real infimum. It therefore supplies both components of IsLeast, and any IsLeast witness conversely equals the real infimum.",
+      "definitions": "A red simple graph on Fin n and its blue complement represent the two colours of a complete host. IsContained uses injective edge-preserving maps. Natural sInf takes the least successful order, including zero for an empty blue pattern.",
+      "hypotheses": "Each odd length at least three is represented by a unique natural index at least one. H is finite and simple, every vertex has positive degree, and m is its unordered edge-set cardinality.",
+      "reviewer": "site-review-TUgUEl2dY2ZHrOt-6w_v_R2_xbEZm1AoPBP7y5P6OkY",
+      "scope": "All odd cycles starting at length three and all eligible edge counts are covered. Chung’s coefficient multiplies cycle length times edge count, which gives normalized optimum one. The eventual-edge-count bound of Erdős Problem 570 is a separate theorem.",
+      "source_statement": "The identifiable source text is Question 2 on page 1 of arXiv:2606.11174v1. Reference [8] on page 6 credits the 1993 paper by Erdős, Faudree, Rousseau and Schelp. Chung Problem 34 is a second restatement."
+    },
+    "dependencies": "The statement imports Mathlib. The frozen Formal Conjectures definition and Palomar challenge specify the same Ramsey infimum. The proof credit and version are independently anchored by the registered solution and its mechanical report.",
+    "domains": "The index and edge count are natural numbers, the coefficients are real numbers, and every finite simple graph is represented up to vertex bijection in the Lean vertex universe.",
+    "nonvacuity": "The theorem in the fixed preprint supplies a feasible coefficient for positive edge counts. The empty case extends it to zero edges. The eligible single-edge graph forces the same coefficient as a lower bound.",
+    "preparer": "site-publication-7b0c7fc52d6d40cbed8648aac8513e46386a792a",
+    "reviewer": "site-review-TUgUEl2dY2ZHrOt-6w_v_R2_xbEZm1AoPBP7y5P6OkY",
+    "source_sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416",
+    "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ralph J. Faudree",
+      "Cecil C. Rousseau",
+      "Richard H. Schelp"
+    ],
+    "locator": "The question is reproduced in Cambie and Freschi, arXiv:2606.11174v1, p. 1, Question 2, with this work identified as reference [8]. See also Fan Chung’s graph theory collection, Problem 34.",
+    "path": "README.md",
+    "prior_credit": "Stijn Cambie and Andrea Freschi established the uniform bound in Theorem 3 and gave the single-edge example for sharpness in the introduction of arXiv:2606.11174v1. Mira Leung formalized the full optimal-constant theorem in Lean 4, recorded by Palomar as PALOMAR-2026-12-08-000002, version 1.",
+    "revision": "7b0c7fc52d6d40cbed8648aac8513e46386a792a",
+    "sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416"
+  },
+  "source_digest": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416",
+  "sources": {
+    "README.md": {
+      "sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ), 1 ≤ k →\n    IsLeast\n      {c : ℝ | 0 < c ∧\n        ∀ (m : ℕ) (W : Type) [Fintype W] (H : SimpleGraph W) [DecidableRel H.Adj],\n          (∀ v, 0 < H.degree v) →\n          H.edgeSet.ncard = m →\n          ((sInf {n : ℕ | ∀ G : SimpleGraph (Fin n),\n            (SimpleGraph.cycleGraph (2 * k + 1)).IsContained G ∨ H.IsContained Gᶜ} : ℕ) : ℝ)\n            ≤ c * (m : ℝ)}\n      (2 * (k : ℝ) + 1)\n",
+    "state": "preparing",
+    "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920"
+  },
+  "target_id": "proposition"
+}
