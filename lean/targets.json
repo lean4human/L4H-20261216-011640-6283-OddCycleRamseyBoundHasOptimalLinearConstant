@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920",
-      "source": {
-        "revision": "7b0c7fc52d6d40cbed8648aac8513e46386a792a",
-        "path": "README.md",
-        "sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416",
-        "authors": [
-          "Paul Erdős",
-          "Ralph J. Faudree",
-          "Cecil C. Rousseau",
-          "Richard H. Schelp"
-        ],
-        "locator": "The question is reproduced in Cambie and Freschi, arXiv:2606.11174v1, p. 1, Question 2, with this work identified as reference [8]. See also Fan Chung’s graph theory collection, Problem 34.",
-        "prior_credit": "Stijn Cambie and Andrea Freschi established the uniform bound in Theorem 3 and gave the single-edge example for sharpness in the introduction of arXiv:2606.11174v1. Mira Leung formalized the full optimal-constant theorem in Lean 4, recorded by Palomar as PALOMAR-2026-12-08-000002, version 1."
-      },
       "reading": {
         "en": {
           "statement": "For each integer $k \\ge 1$, let $C_{2k+1}$ be the cycle of length $2k+1$. Prove that $2k+1$ is the smallest positive real constant $c$ such that\n$$R(C_{2k+1},H) \\le c\\,m$$\nfor every finite simple graph $H$ with $m$ edges and no isolated vertices.",
@@ -38,7 +23,46 @@
           "title": "奇圈拉姆齐数的最佳线性上界（Erdős 第 569 题）",
           "value": "对每个奇圈长度固定精确常数，同时判定无孤立顶点的图是否一律满足此上界，以及该常数能否再缩小。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The triangle occurs at the first index. Zero edges and positive degree force an empty type and make host order zero successful. At one edge the bound is attained.",
+        "correspondence": {
+          "conclusion": "For every permitted index, twice the index plus one is positive, satisfies the uniform bound, and is at most every other satisfying positive real coefficient.",
+          "correspondence": "The frozen English and Chinese texts pose a proof task answering the located minimum question. Their inequality is the same as the Lean inequality after relabeling vertices and unfolding graphRamsey. IsLeast retains attainment as well as the numeric infimum. The registered proof explicitly shows membership and the lower bound for the same feasible set before computing its real infimum. It therefore supplies both components of IsLeast, and any IsLeast witness conversely equals the real infimum.",
+          "definitions": "A red simple graph on Fin n and its blue complement represent the two colours of a complete host. IsContained uses injective edge-preserving maps. Natural sInf takes the least successful order, including zero for an empty blue pattern.",
+          "hypotheses": "Each odd length at least three is represented by a unique natural index at least one. H is finite and simple, every vertex has positive degree, and m is its unordered edge-set cardinality.",
+          "reviewer": "site-review-TUgUEl2dY2ZHrOt-6w_v_R2_xbEZm1AoPBP7y5P6OkY",
+          "scope": "All odd cycles starting at length three and all eligible edge counts are covered. Chung’s coefficient multiplies cycle length times edge count, which gives normalized optimum one. The eventual-edge-count bound of Erdős Problem 570 is a separate theorem.",
+          "source_statement": "The identifiable source text is Question 2 on page 1 of arXiv:2606.11174v1. Reference [8] on page 6 credits the 1993 paper by Erdős, Faudree, Rousseau and Schelp. Chung Problem 34 is a second restatement."
+        },
+        "dependencies": "The statement imports Mathlib. The frozen Formal Conjectures definition and Palomar challenge specify the same Ramsey infimum. The proof credit and version are independently anchored by the registered solution and its mechanical report.",
+        "domains": "The index and edge count are natural numbers, the coefficients are real numbers, and every finite simple graph is represented up to vertex bijection in the Lean vertex universe.",
+        "evidence": {
+          "audit_sha256": "12ea894060641d8fe639d8facbac775aedcb815411ab4a52ca42cf23e9720727",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7433f0d75aa38d228ea219b6dc7bebd1014b1b3a276fdd3e3ad28e002c7e1a00"
+        },
+        "nonvacuity": "The theorem in the fixed preprint supplies a feasible coefficient for positive edge counts. The empty case extends it to zero edges. The eligible single-edge graph forces the same coefficient as a lower bound.",
+        "preparer": "site-publication-7b0c7fc52d6d40cbed8648aac8513e46386a792a",
+        "reviewer": "site-review-TUgUEl2dY2ZHrOt-6w_v_R2_xbEZm1AoPBP7y5P6OkY",
+        "source_sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416",
+        "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ralph J. Faudree",
+          "Cecil C. Rousseau",
+          "Richard H. Schelp"
+        ],
+        "locator": "The question is reproduced in Cambie and Freschi, arXiv:2606.11174v1, p. 1, Question 2, with this work identified as reference [8]. See also Fan Chung’s graph theory collection, Problem 34.",
+        "path": "README.md",
+        "prior_credit": "Stijn Cambie and Andrea Freschi established the uniform bound in Theorem 3 and gave the single-edge example for sharpness in the introduction of arXiv:2606.11174v1. Mira Leung formalized the full optimal-constant theorem in Lean 4, recorded by Palomar as PALOMAR-2026-12-08-000002, version 1.",
+        "revision": "7b0c7fc52d6d40cbed8648aac8513e46386a792a",
+        "sha256": "13407e4f5c7c0a4ea8bf39ff2f3f3645f16bec07aa574ce6381aa8d959385416"
+      },
+      "state": "ready",
+      "target_digest": "144e08fce9c1d7656b41a44d19f31f72d481f633e8d2ac231c7876d4086c4920"
     }
   }
 }
